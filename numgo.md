@@ -29,6 +29,7 @@ feature evolution of Go+.
 ### Array creation
 
 <table><tr><td>
+
 ```python
 import numpy as np
 a = np.arange(15).reshape(3, 5)
@@ -47,7 +48,9 @@ print(b)
 # array([6, 7, 8])
 print(type(b)) # <class 'numpy.ndarray'>
 ```
+
 </td><td>
+
 ```go
 import ng "github.com/goplus/numgoplus"
 a = np.arange(15).reshape(3, 5)
@@ -63,4 +66,5 @@ type(a) # <class 'numpy.ndarray'>
 b = np.array([6, 7, 8])
 type(b)
 ```
+
 </td></tr></table>
