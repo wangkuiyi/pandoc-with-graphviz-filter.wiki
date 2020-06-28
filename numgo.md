@@ -81,3 +81,45 @@ fmt.Println(reflect.TypeOf(b)) // numgoplus.ndarray
 ```
 
 </td></tr></table>
+
+
+### Array Literals
+
+In Go, we write array/slice literals with type explicitly.
+
+```go
+a := [][]float64{
+	{1.0, 2.0, 3.0},
+	{1.0, 2.0, 3.0}}
+```
+
+Go+ can automatically [derive the
+type](https://github.com/qiniu/goplus/blob/master/tutorial/08-SliceLit/slicelit.gop)
+from the element literals, thus enables a much easier way that looks like
+Python.
+
+```go
+[[1.0, 2.0, 3.0],
+ [1.0, 2.0, 3.0]]
+```
+
+This enables `numgo+` an API of literal arrays like `numpy`.
+
+
+<table><tr><td>
+
+```python
+b = np.array([[1.5,2,3], [4,5,6]])
+# array([[1.5, 2. , 3. ],
+#        [4. , 5. , 6. ]])
+```
+
+</td><td>
+
+```go
+b := ng.array([[1.5,2,3], [4,5,6]])
+// array([[1.5, 2. , 3. ],
+//        [4. , 5. , 6. ]])
+```
+
+</td></tr></table>
