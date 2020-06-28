@@ -4,9 +4,11 @@ Go+ simplifies Go syntax in a way that is good for data science.  To prosper the
 idea and make it into a society, I propose to found new projects `numgo+` and
 `gotorch` just like `numpy` and PyTorch built upon Python.
 
-| Python | numpy  | PyTorch |
-|--------|--------|---------|
-| Go+    | numgo+ | GoTorch |
+| Python-based stack | Go+-based stack |
+|--------------------|-----------------|
+| PyTorch            | GoTorch         |
+| numpy              | numgo+          |
+| Python             | Go+             |
 
 According to my experience as a former leader of Baidu PaddlePaddle and a senior
 staff data scientist at LinkedIn, I personally would prefer the Go+-based tech
@@ -60,7 +62,7 @@ print(type(b)) # <class 'numpy.ndarray'>
 </td><td>
 
 ```go
-import ng"github.com/goplus/numgoplus"
+import ng "github.com/goplus/numgoplus"
 a := ng.arange(15).reshape(3, 5)
 fmt.Println(a)
 // array([[ 0,  1,  2,  3,  4],
