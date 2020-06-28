@@ -1,36 +1,40 @@
-# Proposal: `numgo+` Basing on Go+
+# Proposal: `numgo+` and `GoTorch` Basing on Go+
 
-Go+ provides simplified Go syntax that is a good basis of data science, upon
-which, I propose to have a project `numgo+` just like `numpy` built upon Python.
+Go+ simplifies Go syntax in a way that is good for data science.  To prosper the
+idea and make it into a society, I propose to found new projects `numgo+` and
+`gotorch` just like `numpy` and PyTorch built upon Python.
 
-| numpy  | Python |
-|--------|--------|
-| numgo+ | Go+    |
+| Python | numpy  | PyTorch |
+|--------|--------|---------|
+| Go+    | numgo+ | GoTorch |
 
-In short, I hope that Go+ can well support external data-types, which, should be
-straight-forward basing on the current code structure.  Then, we need `numgo+`
-to provide a basic type `numgoplus.ndarray`, just like `numpy.ndarray`.
+According to my experience as a former leader of Baidu PaddlePaddle and a senior
+staff data scientist at LinkedIn, I personally would prefer the Go+-based tech
+stack for reasons:
 
-I hope the two projects `numgo+` and `goplus` can help each other to form a
-solid foundation of data science.  I believe this could be a better platform
-than Python and `numpy`, because
-
-- Go+ is compiled, whcih implies higher runtime efficiency.
+- Go+ is compiled and implies higher runtime efficiency.
 - Go+, like Go, is strongly and statically typed, which means less error-prone
   at runtime.
 - Go+, inherits the syntax from Go, is strict, which means usually there is only
   one way to implementing an idea -- comparing to Python that you can write a
-  dozens of different code snippet that all implement the same idea.  Such
-  strict syntax makes codebases inherit and tolerance to a bunch of contributors
-  who have various background and skill levels.
+  dozens of different code snippets all implementing the same idea.  Such strict
+  syntax makes codebases tolerance to a bunch of contributors who have various
+  background, mindsets, and skill levels.
 
-## API Compatibility
+## `numgo+`
 
-To realize the above hopes, we want the API of `numgo+` as compatible as
-possible as that of `numpy`.  This goal might be useful to guide the syntax and
-feature evolution of Go+.
+This document focuses on `numgo+`, which, like `numpy` provides the basic data
+type for PyTorch, could be the basis of the proposed GoTorch.
 
-### Array creation
+At the heart of `numpy` is a data type `ndarray` that encapsulate a tensor.  I
+propose to have `numgoplus.ndarray` as a counterpart which has compatible API to
+ease the migration from `numpy` to `numgo+`.
+
+### Array Creation
+
+The following example comes from the official [numpy
+tutorial](https://numpy.org/devdocs/user/quickstart.html#an-example).  The
+proposed `numgo+` counterpart is to the right.
 
 <table><tr><td>
 
@@ -56,19 +60,22 @@ print(type(b)) # <class 'numpy.ndarray'>
 </td><td>
 
 ```go
-import ng "github.com/goplus/numgoplus"
-a = np.arange(15).reshape(3, 5)
-// array([[ 0,  1,  2,  3,  4],
-//        [ 5,  6,  7,  8,  9],
-//        [10, 11, 12, 13, 14]])
-a.shape # (3, 5)
-a.ndim # 2
-a.dtype.name # 'int64'
-a.itemsize # 8
-a.size # 15
-type(a) # <class 'numpy.ndarray'>
-b = np.array([6, 7, 8])
-type(b)
+import ng"github.com/goplus/numgoplus"
+a := ng.arange(15).reshape(3, 5)
+fmt.Println(a)
+# array([[ 0,  1,  2,  3,  4],
+#        [ 5,  6,  7,  8,  9],
+#        [10, 11, 12, 13, 14]])
+fmt.Println(a.Shape()) # (3, 5)
+fmt.Println(a.Ndim())  # 2
+fmt.Println(a.Dtype().Name()) # 'int64'
+fmt.Println(a.Itemsize()) # 8
+fmt.Println(a.Size()) # 15
+fmt.Println(reflect.TypeOf(a)) # numgoplus.ndarray
+b = ng.array([6, 7, 8])
+fmt.Println(b)
+# array([6, 7, 8])
+fmt.Println(reflect.TypeOf(b)) # numgoplus.ndarray
 ```
 
 </td></tr></table>
