@@ -99,8 +99,8 @@ from the element literals, thus enables a much easier way that looks like
 Python.
 
 ```go
-[[1.0, 2.0, 3.0],
- [1.0, 2.0, 3.0]]
+a := [[1.0, 2.0, 3.0],
+      [1.0, 2.0, 3.0]]
 ```
 
 This enables `numgo+` an API of literal arrays like `numpy`.
