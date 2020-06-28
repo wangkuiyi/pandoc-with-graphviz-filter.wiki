@@ -63,19 +63,19 @@ print(type(b)) # <class 'numpy.ndarray'>
 import ng"github.com/goplus/numgoplus"
 a := ng.arange(15).reshape(3, 5)
 fmt.Println(a)
-# array([[ 0,  1,  2,  3,  4],
-#        [ 5,  6,  7,  8,  9],
-#        [10, 11, 12, 13, 14]])
-fmt.Println(a.Shape()) # (3, 5)
-fmt.Println(a.Ndim())  # 2
-fmt.Println(a.Dtype().Name()) # 'int64'
-fmt.Println(a.Itemsize()) # 8
-fmt.Println(a.Size()) # 15
-fmt.Println(reflect.TypeOf(a)) # numgoplus.ndarray
+// array([[ 0,  1,  2,  3,  4],
+//        [ 5,  6,  7,  8,  9],
+//        [10, 11, 12, 13, 14]])
+fmt.Println(a.Shape()) // (3, 5)
+fmt.Println(a.Ndim())  // 2
+fmt.Println(a.Dtype().Name()) // 'int64'
+fmt.Println(a.Itemsize()) // 8
+fmt.Println(a.Size()) // 15
+fmt.Println(reflect.TypeOf(a)) // numgoplus.ndarray
 b = ng.array([6, 7, 8])
 fmt.Println(b)
-# array([6, 7, 8])
-fmt.Println(reflect.TypeOf(b)) # numgoplus.ndarray
+// array([6, 7, 8])
+fmt.Println(reflect.TypeOf(b)) // numgoplus.ndarray
 ```
 
 </td></tr></table>
