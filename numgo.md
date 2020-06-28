@@ -3,6 +3,10 @@
 Go+ provides simplified Go syntax that is a good basis of data science, upon
 which, I propose to have a project `numgo+` just like `numpy` built upon Python.
 
+| numpy  | Python |
+|--------|--------|
+| numgo+ | Go+    |
+
 In short, I hope that Go+ can well support external data-types, which, should be
 straight-forward basing on the current code structure.  Then, we need `numgo+`
 to provide a basic type `numgoplus.ndarray`, just like `numpy.ndarray`.
